@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.*
+.git
+*.backup*
+migrate.js
+npm-debug.log
