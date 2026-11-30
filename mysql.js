@@ -1,12 +1,13 @@
-const { Sequelize } = require('sequelize');
+﻿const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
 const sequelize = new Sequelize(
-    'pharmacy_mysql',
-    'root',
+    process.env.MYSQL_DATABASE || 'pharmacy_mysql',
+    process.env.MYSQL_USER || 'root',
     process.env.MYSQL_PASSWORD,
     {
-        host: '127.0.0.1',
+        host: process.env.MYSQL_HOST || '127.0.0.1',
+        port: Number(process.env.MYSQL_PORT || 3306),
         dialect: 'mysql',
         logging: false
     }

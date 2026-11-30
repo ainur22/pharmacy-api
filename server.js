@@ -11,7 +11,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // =====================================
 // 1. MIDDLEWARE
@@ -358,7 +358,7 @@ function validateMedicine(data) {
 // 8. MONGODB ҚОСЫЛУ
 // =====================================
 
-mongoose.connect('mongodb://127.0.0.1:27017/pharmacyDB', {
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/pharmacyDB', {
     serverSelectionTimeoutMS: 3000
 })
 .then(async () => {
@@ -1499,6 +1499,7 @@ app.listen(PORT, () => {
     console.log(`🚀 PharmaCare: http://localhost:${PORT}`);
     console.log('✅ Зертханалық жұмыс №8 дайын');
 });
+
 
 
 
