@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Қойма</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="warehouse">
+
+<header class="header">
+    <a href="/" class="logo"><span>✚</span>PharmaCare</a>
+
+    <nav class="nav">
+        <a href="/">Басты бет</a>
+        <a href="/medicines">Дәрілер</a>
+        <a href="/warehouse" class="active">Қойма</a>
+        <a href="/sales">Сатылымдар</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>📦 Қойманы басқару</h1>
+        <p>Дәрілерді қосу және қоймадағы қорды бақылау</p>
+    </div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">➕ Жаңа дәрі қосу</h2>
+                <p class="panel-subtitle">
+                    Дәрі туралы ақпаратты енгізіңіз
+                </p>
+            </div>
+        </div>
+
+        <form id="medicineForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Дәрі атауы</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Мысалы: Парацетамол"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Бағасы (₸)</label>
+                    <input
+                        type="number"
+                        id="price"
+                        placeholder="Мысалы: 500"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Санаты</label>
+                    <input
+                        type="text"
+                        id="category"
+                        placeholder="Мысалы: Таблетка"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Қоймадағы саны</label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Мысалы: 100"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Өндірушісі</label>
+                    <input
+                        type="text"
+                        id="manufacturer"
+                        placeholder="Мысалы: SANTO"
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary full-width" type="submit">
+                    + Дәрі қосу
+                </button>
+            </div>
+
+            <p id="formMessage" class="message"></p>
+        </form>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💊</div>
+            <div class="stat-label">Барлық дәрілер</div>
+            <div class="stat-value" id="totalMedicines">0</div>
+            <div class="stat-desc">Дәрі түрлерінің саны</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-label">Қоймадағы қор</div>
+            <div class="stat-value" id="totalStock">0</div>
+            <div class="stat-desc">Барлық дәрілердің жалпы саны</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-label">Аз қалған дәрілер</div>
+            <div class="stat-value" id="lowStock">0</div>
+            <div class="stat-desc">10 данадан аз қалған дәрілер</div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">📋 Қоймадағы дәрілер</h2>
+                <p class="panel-subtitle">
+                    Дәрілердің ағымдағы қалдығы
+                </p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дәрі атауы</th>
+                        <th>Санаты</th>
+                        <th>Бағасы</th>
+                        <th>Саны</th>
+                        <th>Өндірушісі</th>
+                        <th>Мәртебесі</th>
+                    </tr>
+                </thead>
+                <tbody id="warehouseTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">© 2026 PharmaCare</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

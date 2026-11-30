@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | MySQL базасы</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .mysql-badge {
+            background: #e5f8ef;
+            color: #00865e;
+            padding: 10px 18px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .mysql-input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 3px;
+        }
+
+        .edit-btn {
+            background: #e5f8ef;
+            color: #00865e;
+        }
+
+        .delete-btn {
+            background: #ffe8e8;
+            color: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">✚ PharmaCare</a>
+
+    <nav class="nav">
+        <a href="/">Басты бет</a>
+        <a href="/medicines">Дәрілер</a>
+        <a href="/warehouse">Қойма</a>
+        <a href="/sales">Сатылымдар</a>
+        <a href="/mysql.html" class="active">MySQL базасы</a>
+        <a href="/profile.html">👤 Профиль</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>🗄️ MySQL деректер қоры</h1>
+        <p>Дәрілерді Sequelize ORM арқылы басқару</p>
+        <div class="mysql-badge" id="connection">
+            Байланыс тексерілуде...
+        </div>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">💊</div>
+            <div class="stat-label">Дәрілер саны</div>
+            <div class="stat-value" id="medicineCount">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-label">Қоймадағы қор</div>
+            <div class="stat-value" id="stockCount">0</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-label">Категориялар</div>
+            <div class="stat-value" id="categoryCount">0</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="panel-title" id="formTitle">
+            ➕ Жаңа дәрі қосу
+        </h2>
+
+        <br>
+
+        <form id="medicineForm">
+
+            <input type="hidden" id="medicineId">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Дәрі атауы</label>
+                    <input class="mysql-input"
+                           id="name" required>
+                </div>
+
+                <div>
+                    <label>Бағасы (₸)</label>
+                    <input class="mysql-input"
+                           id="price" type="number"
+                           min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>Саны</label>
+                    <input class="mysql-input"
+                           id="quantity" type="number"
+                           min="0" step="1" required>
+                </div>
+
+                <div>
+                    <label>Категория</label>
+                    <select class="mysql-input" id="categoryId">
+                        <option value="">Категория таңдаңыз</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+                💾 Сақтау
+            </button>
+
+            <button class="btn" type="button" id="resetBtn">
+                Болдырмау
+            </button>
+
+            <p id="message" style="margin-top:15px"></p>
+
+        </form>
+
+    </section>
+
+    <section class="panel">
+
+        <h2 class="panel-title">📋 MySQL дәрілер тізімі</h2>
+
+        <br>
+
+        <input class="mysql-input" id="search"
+               placeholder="🔍 Дәрі атауын іздеу...">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Дәрі атауы</th>
+                        <th>Бағасы</th>
+                        <th>Саны</th>
+                        <th>Категория</th>
+                        <th>Өндіруші</th>
+                        <th>Жеткізушілер</th>
+                        <th>Әрекет</th>
+                    </tr>
+                </thead>
+
+                <tbody id="medicineTable"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 PharmaCare | MySQL + Sequelize
+</footer>
+
+<script src="/mysql.js"></script>
+
+</body>
+</html>

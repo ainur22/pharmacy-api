@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>📦 Қойма есебі</h1>
+        <p>MongoDB деректер қорынан алынған ақпарат</p>
+    </div>
+
+    <section class="panel">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дәрі</th>
+                        <th>Бағасы</th>
+                        <th>Саны</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <% medicines.forEach(m => { %>
+                        <tr>
+                            <td><%= m.name %></td>
+                            <td><%= m.price %> ₸</td>
+                            <td><%= m.quantity %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <a href="/">← Басты бетке қайту</a>
+
+</main>
+
+</body>
+</html>

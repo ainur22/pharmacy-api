@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менің профилім | PharmaCare</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .profile-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #effaf5, #f7fafc);
+        }
+
+        .profile-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+
+        .profile-logo {
+            color: #059669;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #d1fae5;
+            color: #059669;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .profile-card h1 {
+            color: #172b4d;
+            margin-bottom: 10px;
+        }
+
+        .profile-subtitle {
+            color: #8190a5;
+            margin-bottom: 25px;
+        }
+
+        .profile-info {
+            text-align: left;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .profile-info p {
+            margin: 12px 0;
+            color: #344054;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-info strong {
+            color: #172b4d;
+        }
+
+        .profile-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 12px;
+            background: #059669;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        .profile-button:hover {
+            background: #047857;
+        }
+
+        .logout-button {
+            background: #fee4e2;
+            color: #b42318;
+        }
+
+        .logout-button:hover {
+            background: #fecdca;
+        }
+
+        #errorMessage {
+            color: #b42318;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="profile-page">
+    <div class="profile-card">
+
+        <div class="profile-logo">✚ PharmaCare</div>
+
+        <div class="profile-avatar">👤</div>
+
+        <h1>Менің профилім</h1>
+
+        <p class="profile-subtitle">
+            Жеке аккаунтыңыз туралы ақпарат
+        </p>
+
+        <p id="errorMessage"></p>
+
+        <div class="profile-info">
+            <p><strong>Аты-жөні:</strong> <span id="userName">Жүктелуде...</span></p>
+            <p><strong>Email:</strong> <span id="userEmail">—</span></p>
+            <p><strong>Рөлі:</strong> <span id="userRole">—</span></p>
+        </div>
+
+        <a href="/" class="profile-button">
+            🏠 Басты бетке өту
+        </a>
+
+        <button id="logoutButton" class="profile-button logout-button">
+            Жүйеден шығу
+        </button>
+
+    </div>
+</main>
+
+<script>
+    const token = sessionStorage.getItem('token');
+
+    // Токен болмаса, кіру бетіне бағыттау
+    if (!token) {
+        window.location.replace('/login.html');
+    } else {
+        loadProfile();
+    }
+
+    async function loadProfile() {
+        try {
+            const response = await fetch('/api/profile', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (response.status === 401) {
+                sessionStorage.removeItem('token');
+                sessionStorage.removeItem('user');
+                window.location.replace('/login.html');
+                return;
+            }
+
+            const user = await response.json();
+
+            if (!response.ok) {
+                throw new Error(user.message || 'Профильді жүктеу қатесі');
+            }
+
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('userRole').textContent =
+                user.role === 'admin' ? 'Әкімші (Admin)' : 'Клиент (Customer)';
+
+        } catch (error) {
+            document.getElementById('errorMessage').textContent = error.message;
+        }
+    }
+
+    document.getElementById('logoutButton').addEventListener('click', () => {
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('user');
+        window.location.replace('/login.html');
+    });
+</script>
+
+</body>
+</html>

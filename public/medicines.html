@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Дәрілер</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="medicines">
+
+<header class="header">
+    <a href="/" class="logo">
+        <span>✚</span>PharmaCare
+    </a>
+
+    <nav class="nav">
+        <a href="/" data-nav="home">Басты бет</a>
+
+        <a href="/medicines" data-nav="medicines">
+            Дәрілер
+        </a>
+
+        <a href="/warehouse" data-role="admin" hidden>
+            Қойма
+        </a>
+
+        <a href="/sales" data-role="admin" hidden>
+            Сатылымдар
+        </a>
+
+        <a href="/cart.html" data-role="customer" hidden>
+            🛒 Себет
+        </a>
+
+        <a href="/orders.html" data-role="customer" hidden>
+            Менің тапсырыстарым
+        </a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>💊 Дәрілер каталогы</h1>
+        <p>Дәріханадағы барлық дәрілер туралы ақпарат</p>
+    </div>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">Барлық дәрілер</h2>
+                <p class="panel-subtitle">
+                    Дәрілерді іздеу және басқару
+                </p>
+            </div>
+
+            <input
+                type="text"
+                id="searchMedicine"
+                class="search-box"
+                placeholder="🔍 Дәрі іздеу..."
+            >
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дәрі атауы</th>
+                        <th>Санаты</th>
+                        <th>Бағасы</th>
+                        <th>Қоймадағы саны</th>
+                        <th>Өндірушісі</th>
+                        <th>Мәртебесі</th>
+                        <th>Әрекет</th>
+                    </tr>
+                </thead>
+
+                <tbody id="medicinesTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">© 2026 PharmaCare</footer>
+
+
+
+<!-- Дәріні өзгерту терезесі -->
+<div id="editModal" class="edit-modal">
+    <div class="edit-modal-content">
+
+        <div class="edit-modal-header">
+            <h2>✏️ Дәріні өзгерту</h2>
+            <button type="button" id="closeEditModal" class="edit-close">×</button>
+        </div>
+
+        <p class="edit-description">
+            Дәрі туралы мәліметтерді жаңартыңыз
+        </p>
+
+        <form id="editMedicineForm">
+
+            <input type="hidden" id="editId">
+
+            <label for="editName">Дәрі атауы</label>
+            <input type="text" id="editName" required>
+
+            <label for="editCategory">Санаты</label>
+            <input type="text" id="editCategory" required>
+
+            <label for="editPrice">Бағасы (₸)</label>
+            <input type="number" id="editPrice" min="0" step="0.01" required>
+
+            <label for="editQuantity">Қоймадағы саны</label>
+            <input type="number" id="editQuantity" min="0" step="1" required>
+
+            <label for="editManufacturer">Өндірушісі</label>
+            <input type="text" id="editManufacturer" required>
+
+            <div class="edit-modal-buttons">
+                <button type="button" id="cancelEdit" class="edit-cancel">
+                    Болдырмау
+                </button>
+
+                <button type="submit" class="edit-save">
+                    ✓ Өзгерістерді сақтау
+                </button>
+            </div>
+
+        </form>
+        </div>
+</div>
+
+<script src="/shop.js"></script>
+<script src="/app.js"></script>
+</body>
+
+</body>
+</html>

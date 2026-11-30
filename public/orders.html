@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Менің тапсырыстарым</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+<header class="header">
+    <a href="/" class="logo"><span>✚</span>PharmaCare</a>
+
+    <nav class="nav">
+        <a href="/">Басты бет</a>
+        <a href="/medicines">Дәрілер</a>
+        <a href="/cart.html">🛒 Себет</a>
+        <a href="/orders.html" class="active">Менің тапсырыстарым</a>
+        <a href="/profile.html">👤 Профиль</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>📦 Менің тапсырыстарым</h1>
+        <p>Сіз рәсімдеген тапсырыстардың тарихы</p>
+    </div>
+
+    <section class="card">
+        <h2>Тапсырыстар тарихы</h2>
+
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Күні</th>
+                        <th>Дәрілер</th>
+                        <th>Жалпы сома</th>
+                        <th>Мәртебесі</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ordersTable">
+                    <tr>
+                        <td colspan="5">Тапсырыстар жүктелуде...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="ordersMessage"></p>
+    </section>
+
+</main>
+
+<footer class="footer">© 2026 PharmaCare</footer>
+
+<script src="/shop.js"></script>
+</body>
+</html>

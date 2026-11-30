@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Басты бет</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="home">
+
+<header class="header">
+    <a href="/" class="logo"><span>✚</span>PharmaCare</a>
+
+    <nav class="nav">
+    <a href="/" data-nav="home">Басты бет</a>
+    <a href="/medicines" data-nav="medicines">Дәрілер</a>
+
+    <!-- Тек Admin -->
+    <a href="/warehouse" data-role="admin">Қойма</a>
+    <a href="/sales" data-role="admin">Сатылымдар</a>
+
+    <!-- Тек Customer -->
+    <a href="/cart.html" data-role="customer">🛒 Себет</a>
+    <a href="/orders.html" data-role="customer">Менің тапсырыстарым</a>
+</nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>PharmaCare жүйесіне қош келдіңіз!</h1>
+        <p>
+            Дәріхананы басқарудың заманауи ақпараттық жүйесі.
+            Дәрілерді, қоймадағы қорды және сатылымдарды
+            бір жерден басқарыңыз.
+        </p>
+        <a href="/warehouse" class="hero-btn">+ Дәрі қосу →</a>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💊</div>
+            <div class="stat-label">Барлық дәрілер</div>
+            <div class="stat-value" id="totalMedicines">0</div>
+            <div class="stat-desc">Жүйедегі дәрілер саны</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-label">Қоймадағы қор</div>
+            <div class="stat-value" id="totalStock">0</div>
+            <div class="stat-desc">Қалған дәрілер саны</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-label">Сатылымдар</div>
+            <div class="stat-value" id="totalSales">0</div>
+            <div class="stat-desc">Тіркелген сатылымдар</div>
+        </div>
+    </section>
+
+    <div class="page-heading">
+        <h1>Жүйені басқару</h1>
+        <p>Қажетті бөлімді таңдаңыз</p>
+    </div>
+
+    <section class="quick-grid">
+        <a href="/medicines" class="quick-card">
+            <div class="icon">💊</div>
+            <h3>Дәрілер каталогы →</h3>
+            <p>Барлық дәрілерді қарау, іздеу және басқару.</p>
+        </a>
+
+        <a href="/warehouse" class="quick-card">
+            <div class="icon">📦</div>
+            <h3>Қойманы басқару →</h3>
+            <p>Жаңа дәрі қосу және қоймадағы қалдықты бақылау.</p>
+        </a>
+
+        <a href="/sales" class="quick-card">
+            <div class="icon">🛒</div>
+            <h3>Сатылымдар →</h3>
+            <p>Дәрі сату және сатылымдар тарихын қарау.</p>
+        </a>
+    </section>
+
+</main>
+
+<footer class="footer">© 2026 PharmaCare. Дәріхананы басқару жүйесі.</footer>
+
+<script src="/app.js"></script>
+<script src="/exchange.js"></script></body>
+</html>

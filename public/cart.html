@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Себет</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+    <a href="/" class="logo"><span>✚</span>PharmaCare</a>
+
+    <nav class="nav">
+        <a href="/">Басты бет</a>
+        <a href="/medicines">Дәрілер</a>
+        <a href="/cart.html" class="active">🛒 Себет</a>
+        <a href="/orders.html">Менің тапсырыстарым</a>
+        <a href="/profile.html">👤 Профиль</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="page-heading">
+        <h1>🛒 Менің себетім</h1>
+        <p>Таңдаған дәрілеріңізді тексеріп, тапсырыс беріңіз</p>
+    </div>
+
+    <section class="card">
+        <h2>Себеттегі дәрілер</h2>
+
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дәрі</th>
+                        <th>Бағасы</th>
+                        <th>Саны</th>
+                        <th>Жалпы</th>
+                        <th>Әрекет</th>
+                    </tr>
+                </thead>
+                <tbody id="cartItems"></tbody>
+            </table>
+        </div>
+
+        <h2 style="margin-top:25px">
+            Жалпы сома: <span id="cartTotal">0 ₸</span>
+        </h2>
+
+        <button id="checkoutBtn" class="btn" type="button">
+            ✓ Тапсырыс беру
+        </button>
+
+        <p id="cartMessage"></p>
+    </section>
+</main>
+
+<footer class="footer">© 2026 PharmaCare</footer>
+
+<script src="/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaCare | Сатылымдар</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="sales">
+
+<header class="header">
+    <a href="/" class="logo"><span>✚</span>PharmaCare</a>
+
+    <nav class="nav">
+        <a href="/">Басты бет</a>
+        <a href="/medicines">Дәрілер</a>
+        <a href="/warehouse">Қойма</a>
+        <a href="/sales" class="active">Сатылымдар</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>🛒 Сатылымдарды басқару</h1>
+        <p>Дәрі сату және сатылымдар тарихын бақылау</p>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-label">Барлық сатылымдар</div>
+            <div class="stat-value" id="totalSales">0</div>
+            <div class="stat-desc">Тіркелген сатылымдар</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Жалпы табыс</div>
+            <div class="stat-value" id="totalRevenue">0 ₸</div>
+            <div class="stat-desc">Сатылымдардан түскен ақша</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-label">Қоймадағы қор</div>
+            <div class="stat-value" id="totalStock">0</div>
+            <div class="stat-desc">Қалған дәрілер саны</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">➕ Жаңа сатылым</h2>
+                <p class="panel-subtitle">
+                    Сатылатын дәріні таңдаңыз
+                </p>
+            </div>
+        </div>
+
+        <form id="saleForm">
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Дәріні таңдаңыз</label>
+                    <select id="saleMedicine" required>
+                        <option value="">Дәріні таңдаңыз</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Саны</label>
+                    <input
+                        type="number"
+                        id="saleQuantity"
+                        min="1"
+                        value="1"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary full-width">
+                    🛒 Сатуды тіркеу
+                </button>
+            </div>
+
+            <p id="saleMessage" class="message"></p>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <h2 class="panel-title">📋 Сатылымдар тарихы</h2>
+                <p class="panel-subtitle">
+                    Барлық тіркелген сатылымдар
+                </p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Дәрі атауы</th>
+                        <th>Саны</th>
+                        <th>Бағасы</th>
+                        <th>Жалпы сома</th>
+                        <th>Күні</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+<section class="panel" id="adminOrdersSection">
+    <div class="panel-header">
+        <div>
+            <h2 class="panel-title">📦 Клиенттердің тапсырыстары</h2>
+            <p class="panel-subtitle">
+                Тапсырыстарды қабылдау немесе бас тарту
+            </p>
+        </div>
+    </div>
+
+    <p id="adminOrdersMessage" class="message">
+        Тапсырыстар жүктелуде...
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Клиент</th>
+                    <th>Дәрілер</th>
+                    <th>Сома</th>
+                    <th>Мәртебе</th>
+                    <th>Әрекет</th>
+                </tr>
+            </thead>
+            <tbody id="adminOrdersBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<script src="/admin-orders.js"></script>
+
+</main>
+
+<footer class="footer">© 2026 PharmaCare</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
